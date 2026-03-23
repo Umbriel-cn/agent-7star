@@ -1,0 +1,107 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Task Schema",
+  "type": "object",
+  "required": ["task_id", "title", "status", "created_at"],
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "description": "唯一任务ID，格式：tsk_YYYYMMDD_XXX"
+    },
+    "title": {
+      "type": "string",
+      "description": "任务标题"
+    },
+    "description": {
+      "type": "string",
+      "description": "任务详细说明"
+    },
+    "category": {
+      "type": "string",
+      "description": "任务分组：模型部署/系统监控/新Agent创建/..."
+    },
+    "objective": {
+      "type": "string",
+      "description": "任务目标/预期成果"
+    },
+    "assignee": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "责任人列表，如：[\"天枢\", \"天璇\"]"
+    },
+    "priority": {
+      "type": "string",
+      "enum": ["P0", "P1", "P2", "P3"],
+      "description": "优先级：P0紧急, P1高, P2中, P3低"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["pending", "in_progress", "review", "completed", "blocked"],
+      "description": "当前状态"
+    },
+    "progress": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "完成进度百分比"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "任务创建时间"
+    },
+    "due_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "截止时间"
+    },
+    "estimated_hours": {
+      "type": "number",
+      "description": "预估工时（小时）"
+    },
+    "parent_task_id": {
+      "type": "string",
+      "description": "父任务ID，支持多级嵌套"
+    },
+    "subtasks": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "子任务ID列表"
+    },
+    "dependencies": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "依赖的任务ID列表"
+    },
+    "documents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {"type": "string"},
+          "path": {"type": "string"},
+          "type": {"type": "string"}
+        }
+      },
+      "description": "相关文档附件"
+    },
+    "logs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "time": {"type": "string"},
+          "agent": {"type": "string"},
+          "action": {"type": "string"},
+          "details": {"type": "string"}
+        }
+      },
+      "description": "执行日志"
+    },
+    "reports": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "关联的报告文件路径"
+    }
+  }
+}
